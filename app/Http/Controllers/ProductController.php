@@ -26,10 +26,10 @@ class ProductController extends Controller
     {
         // Validasi agar Scramble otomatis nampilin kolom 'required'
         $validated = $request->validate([
-            'name' => 'required|string',
+            'name' => 'required|string|max:125',
             'category' => 'required|string',
-            'price' => 'required|integer',
-            'stock' => 'required|integer',
+            'price' => 'required|integer|min:0',
+            'stock' => 'required|integer|min:0',
         ]);
 
         $product = Product::create($validated);
